@@ -47,11 +47,29 @@ docker ps
 
 ## 快速开始
 
+### 🇨🇳 中国大陆用户优化
+
+本项目已针对中国大陆服务器优化，使用国内镜像源加速构建：
+- **Docker镜像**: 阿里云容器镜像服务
+- **Python包**: 阿里云PyPI镜像  
+- **Node.js包**: 淘宝npm镜像
+
+**构建速度提升**: 10-20倍 🚀
+
+详细说明请查看 [DOCKER_MIRROR_CN.md](DOCKER_MIRROR_CN.md)
+
+**可选：配置Docker守护进程镜像加速**
+```bash
+sudo ./linux/setup-docker-mirror.sh
+```
+
+---
+
 ### 1. 克隆项目
 
 ```bash
-git clone <repository-url>
-cd cash-gift-ai
+git clone https://github.com/DengXin374/cash_gift.git
+cd cash_gift
 ```
 
 ### 2. 配置环境变量

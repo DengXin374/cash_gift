@@ -4,6 +4,9 @@ FROM node:18-alpine as builder
 # Set working directory
 WORKDIR /app
 
+# 使用淘宝 npm 镜像（中国加速）
+RUN npm config set registry https://registry.npmmirror.com
+
 # Copy package files
 COPY package*.json ./
 

@@ -19,8 +19,19 @@ if [ "$EUID" -eq 0 ]; then
     fi
 fi
 
+# 运行部署前检查
+if [ -f ./linux/pre-deploy-check.sh ]; then
+    echo "运行部署前检查..."
+    echo ""
+    bash ./linux/pre-deploy-check.sh
+    if [ $? -ne 0 ]; then
+        exit 1
+    fi
+    echo ""
+fi
+
 # 检查Docker是否安装
-echo "[1/8] 检查Docker环境..."
+echo "[1/9] 检查Docker环境..."
 if ! command -v docker &> /dev/null; then
     echo "[错误] Docker未安装，请先安装Docker"
     echo "安装命令: curl -fsSL https://get.docker.com | sh"
@@ -35,8 +46,25 @@ fi
 
 echo "✓ Docker环境检查通过"
 
+# 检查Docker镜像加速器配置
+echo "[2/9] 检查Docker镜像加速器..."
+if [ -f /etc/docker/daemon.json ] && grep -q "registry-mirrors" /etc/docker/daemon.json; then
+    echo "✓ Docker镜像加速器已配置"
+else
+    echo "[警告] Docker镜像加速器未配置"
+    echo "[提示] 建议先配置镜像加速器以提高构建速度"
+    read -p "是否现在配置？(Y/n): " config_mirror
+    if [[ ! "$config_mirror" =~ ^[Nn]$ ]]; then
+        if [ -f ./linux/fix-docker-pull.sh ]; then
+            sudo ./linux/fix-docker-pull.sh
+        else
+            echo "[提示] 请手动运行: sudo ./linux/fix-docker-pull.sh"
+        fi
+    fi
+fi
+
 # 检查环境变量文件
-echo "[2/8] 检查环境变量配置..."
+echo "[3/9] 检查环境变量配置..."
 if [ ! -f .env ]; then
     if [ -f .env.example ]; then
         echo "[提示] 复制 .env.example 到 .env"
@@ -55,27 +83,27 @@ fi
 echo "✓ 环境变量配置完成"
 
 # 停止现有容器
-echo "[3/8] 停止现有容器..."
+echo "[4/9] 停止现有容器..."
 docker-compose down 2>/dev/null || true
 
 # 拉取最新镜像
-echo "[4/8] 拉取最新镜像..."
+echo "[5/9] 拉取最新镜像..."
 docker-compose pull
 
 # 构建镜像
-echo "[5/8] 构建应用镜像..."
+echo "[6/9] 构建应用镜像..."
 docker-compose build
 
 # 启动服务
-echo "[6/8] 启动服务..."
+echo "[7/9] 启动服务..."
 docker-compose up -d
 
 # 等待服务启动
-echo "[7/8] 等待服务启动..."
+echo "[8/9] 等待服务启动..."
 sleep 10
 
 # 初始化数据库
-echo "[8/8] 初始化数据库..."
+echo "[9/9] 初始化数据库..."
 docker-compose exec -T backend alembic upgrade head
 docker-compose exec -T backend python scripts/init-admin.py
 
