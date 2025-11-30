@@ -1,0 +1,502 @@
+/* ============================================
+   Design System Variables - 礼数有数
+   Based on UI设计规范.md
+   ============================================ */
+
+/* ============================================
+   1. Brand Colors (品牌色)
+   ============================================ */
+:root {
+  /* 主品牌色 - 礼金红 */
+  --brand-red: #D8322C;
+  
+  /* 辅助品牌色 - 金 (用于图标点缀、重要徽章) */
+  --brand-gold: #F5A623;
+  
+  /* 品牌渐变 (用于头部Banner/卡片背景) */
+  --brand-gradient: linear-gradient(135deg, #D8322C, #F26D3D);
+}
+
+/* ============================================
+   2. Functional Semantic Colors (功能语义色)
+   ============================================ */
+:root {
+  /* 收入 - 绿色 (收到礼金) */
+  --income-green: #1ABC73;
+  
+  /* 支出 - 红色 (送出礼金，略亮于品牌红以便区分) */
+  --expense-red: #F0453A;
+  
+  /* 成功/默认完成 */
+  --success-green: #16A085;
+  
+  /* 警告/风险 */
+  --warning-orange: #F39C12;
+  
+  /* 错误/危险 */
+  --error-red: #E53935;
+}
+
+/* ============================================
+   3. Neutral Gray Scale (中性灰阶)
+   ============================================ */
+:root {
+  /* 主标题、金额 */
+  --gray-900: #1F2933;
+  
+  /* 二级标题、列表主文本 */
+  --gray-800: #323F4B;
+  
+  /* 三级文本 */
+  --gray-700: #3E4C59;
+  
+  /* 辅助说明文字 */
+  --gray-600: #52606D;
+  
+  /* 占位符文字 */
+  --gray-500: #7B8794;
+  
+  /* 次要文字、图标 */
+  --gray-400: #9CA3AF;
+  
+  /* 线条、边框 */
+  --gray-300: #CBD2D9;
+  
+  /* 输入框默认边框 */
+  --gray-200: #E4E7EB;
+  
+  /* 卡片背景/分组背景 */
+  --gray-100: #E4E7EB;
+  
+  /* 页面背景 */
+  --gray-050: #F5F7FA;
+  
+  /* 纯白 */
+  --white: #FFFFFF;
+}
+
+/* ============================================
+   4. Typography (字体规范)
+   ============================================ */
+:root {
+  /* 字体族 - 系统字体栈 */
+  --font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  
+  /* 字号层级 (rpx for miniprogram) */
+  /* H1 页面大标题 - 22px → 44rpx */
+  --font-h1: 44rpx;
+  --line-height-h1: 60rpx;
+  
+  /* H2 区块标题 - 18px → 36rpx */
+  --font-h2: 36rpx;
+  --line-height-h2: 52rpx;
+  
+  /* H3 列表主信息 - 16px → 32rpx */
+  --font-h3: 32rpx;
+  --line-height-h3: 48rpx;
+  
+  /* Body 主体文本 - 14px → 28rpx */
+  --font-body: 28rpx;
+  --line-height-body: 44rpx;
+  
+  /* Caption 说明文字 - 12px → 24rpx */
+  --font-caption: 24rpx;
+  --line-height-caption: 36rpx;
+  
+  /* 数字金额突出样式 - 20px → 40rpx */
+  --font-amount: 40rpx;
+  --line-height-amount: 56rpx;
+  
+  /* 大金额显示 - 24px → 48rpx */
+  --font-amount-large: 48rpx;
+  --line-height-amount-large: 64rpx;
+  
+  /* 字重 */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+}
+
+/* ============================================
+   5. Spacing System (间距系统 - 8pt基准)
+   ============================================ */
+:root {
+  /* 基础间距单位 - 8px → 16rpx */
+  --spacing-base: 16rpx;
+  
+  /* 页面内边距 - 16px → 32rpx */
+  --spacing-page: 32rpx;
+  
+  /* 卡片内边距 - 上下12px 左右16px */
+  --spacing-card-v: 24rpx;
+  --spacing-card-h: 32rpx;
+  
+  /* 列表项间距 - 8-12px → 16-24rpx */
+  --spacing-item: 16rpx;
+  --spacing-item-lg: 24rpx;
+  
+  /* 模块区块间距 - 24px → 48rpx */
+  --spacing-section: 48rpx;
+  
+  /* 组件内部间距 */
+  --spacing-xs: 8rpx;   /* 4px */
+  --spacing-sm: 16rpx;  /* 8px */
+  --spacing-md: 24rpx;  /* 12px */
+  --spacing-lg: 32rpx;  /* 16px */
+  --spacing-xl: 48rpx;  /* 24px */
+  --spacing-xxl: 64rpx; /* 32px */
+}
+
+/* ============================================
+   6. Border Radius (圆角)
+   ============================================ */
+:root {
+  /* 主卡片圆角 - 12px → 24rpx */
+  --radius-card: 24rpx;
+  
+  /* 按钮圆角 (pill形) - 24px → 48rpx */
+  --radius-button: 48rpx;
+  
+  /* 输入框圆角 - 10px → 20rpx */
+  --radius-input: 20rpx;
+  
+  /* Tag标签圆角 - 16px → 32rpx */
+  --radius-tag: 32rpx;
+  
+  /* 小圆角 - 4px → 8rpx */
+  --radius-sm: 8rpx;
+  
+  /* 中等圆角 - 8px → 16rpx */
+  --radius-md: 16rpx;
+  
+  /* 圆形 */
+  --radius-full: 50%;
+}
+
+/* ============================================
+   7. Shadows (阴影)
+   ============================================ */
+:root {
+  /* 卡片阴影 - 轻量级 */
+  --shadow-card: 0 8rpx 20rpx rgba(15, 23, 42, 0.06);
+  
+  /* 按钮阴影 */
+  --shadow-button: 0 4rpx 12rpx rgba(216, 50, 44, 0.2);
+  
+  /* 输入框聚焦阴影 */
+  --shadow-input-focus: 0 0 0 4rpx rgba(216, 50, 44, 0.1);
+  
+  /* 弹窗阴影 */
+  --shadow-modal: 0 16rpx 48rpx rgba(15, 23, 42, 0.15);
+  
+  /* 悬浮阴影 */
+  --shadow-hover: 0 12rpx 32rpx rgba(15, 23, 42, 0.1);
+}
+
+/* ============================================
+   8. Component Heights (组件高度)
+   ============================================ */
+:root {
+  /* 输入框高度 - 44px → 88rpx */
+  --height-input: 88rpx;
+  
+  /* 按钮高度 */
+  --height-button: 88rpx;
+  --height-button-sm: 64rpx;
+  --height-button-lg: 96rpx;
+  
+  /* 导航栏高度 */
+  --height-navbar: 88rpx;
+  
+  /* TabBar高度 */
+  --height-tabbar: 100rpx;
+  
+  /* 列表项高度 */
+  --height-list-item: 96rpx;
+}
+
+/* ============================================
+   9. Z-Index Scale (层级)
+   ============================================ */
+:root {
+  --z-index-dropdown: 100;
+  --z-index-sticky: 200;
+  --z-index-fixed: 300;
+  --z-index-modal-backdrop: 400;
+  --z-index-modal: 500;
+  --z-index-popover: 600;
+  --z-index-tooltip: 700;
+  --z-index-toast: 800;
+}
+
+/* ============================================
+   10. Transitions (过渡动画)
+   ============================================ */
+:root {
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.35s ease;
+  
+  /* 缓动函数 */
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* ============================================
+   11. Tag Colors (标签颜色)
+   ============================================ */
+:root {
+  /* 常规标签 */
+  --tag-default-bg: var(--gray-050);
+  --tag-default-text: var(--gray-700);
+  
+  /* 待回礼标签 */
+  --tag-pending-bg: #FFF7E6;
+  --tag-pending-text: var(--warning-orange);
+  
+  /* 已回礼标签 */
+  --tag-completed-bg: #E6F8F0;
+  --tag-completed-text: var(--income-green);
+  
+  /* 重要关系/老朋友徽章 */
+  --tag-important-bg: rgba(245, 166, 35, 0.1);
+  --tag-important-text: var(--brand-gold);
+}
+
+/* ============================================
+   SCSS Variables (for SCSS usage)
+   ============================================ */
+
+/* Brand Colors */
+$brand-red: #D8322C;
+$brand-gold: #F5A623;
+$brand-gradient: linear-gradient(135deg, #D8322C, #F26D3D);
+
+/* Functional Colors */
+$income-green: #1ABC73;
+$expense-red: #F0453A;
+$success-green: #16A085;
+$warning-orange: #F39C12;
+$error-red: #E53935;
+
+/* Gray Scale */
+$gray-900: #1F2933;
+$gray-800: #323F4B;
+$gray-700: #3E4C59;
+$gray-600: #52606D;
+$gray-500: #7B8794;
+$gray-400: #9CA3AF;
+$gray-300: #CBD2D9;
+$gray-200: #E4E7EB;
+$gray-100: #E4E7EB;
+$gray-050: #F5F7FA;
+$white: #FFFFFF;
+$black: #000000;
+
+/* Typography */
+$font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+$font-h1: 44rpx;
+$font-h2: 36rpx;
+$font-h3: 32rpx;
+$font-body: 28rpx;
+$font-caption: 24rpx;
+$font-amount: 40rpx;
+$font-amount-large: 48rpx;
+
+$line-height-h1: 60rpx;
+$line-height-h2: 52rpx;
+$line-height-h3: 48rpx;
+$line-height-body: 44rpx;
+$line-height-caption: 36rpx;
+$line-height-amount: 56rpx;
+$line-height-amount-large: 64rpx;
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+/* Spacing */
+$spacing-base: 16rpx;
+$spacing-page: 32rpx;
+$spacing-card-v: 24rpx;
+$spacing-card-h: 32rpx;
+$spacing-item: 16rpx;
+$spacing-section: 48rpx;
+
+$spacing-xs: 8rpx;
+$spacing-sm: 16rpx;
+$spacing-md: 24rpx;
+$spacing-lg: 32rpx;
+$spacing-xl: 48rpx;
+$spacing-xxl: 64rpx;
+
+/* Border Radius */
+$radius-card: 24rpx;
+$radius-button: 48rpx;
+$radius-input: 20rpx;
+$radius-tag: 32rpx;
+$radius-sm: 8rpx;
+$radius-md: 16rpx;
+$radius-full: 50%;
+
+/* Shadows */
+$shadow-card: 0 8rpx 20rpx rgba(15, 23, 42, 0.06);
+$shadow-button: 0 4rpx 12rpx rgba(216, 50, 44, 0.2);
+$shadow-input-focus: 0 0 0 4rpx rgba(216, 50, 44, 0.1);
+$shadow-modal: 0 16rpx 48rpx rgba(15, 23, 42, 0.15);
+
+/* Component Heights */
+$height-input: 88rpx;
+$height-button: 88rpx;
+$height-button-sm: 64rpx;
+$height-button-lg: 96rpx;
+$height-navbar: 88rpx;
+$height-tabbar: 100rpx;
+$height-list-item: 96rpx;
+
+/* Transitions */
+$transition-fast: 0.15s ease;
+$transition-normal: 0.25s ease;
+$transition-slow: 0.35s ease;
+
+/* ============================================
+   Mixins (SCSS混入)
+   ============================================ */
+
+/* 文字截断 */
+@mixin text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 多行文字截断 */
+@mixin text-ellipsis-lines($lines: 2) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: $lines;
+  overflow: hidden;
+}
+
+/* Flex居中 */
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Flex两端对齐 */
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 卡片样式 */
+@mixin card-style {
+  background: $white;
+  border-radius: $radius-card;
+  box-shadow: $shadow-card;
+  padding: $spacing-card-v $spacing-card-h;
+}
+
+/* 主按钮样式 */
+@mixin btn-primary {
+  background: $brand-red;
+  color: $white;
+  border-radius: $radius-button;
+  height: $height-button;
+  font-size: $font-body;
+  font-weight: $font-weight-medium;
+  @include flex-center;
+  
+  &:active {
+    opacity: 0.85;
+  }
+  
+  &[disabled] {
+    background: $gray-300;
+    color: $gray-500;
+  }
+}
+
+/* 次按钮样式 */
+@mixin btn-secondary {
+  background: $white;
+  color: $brand-red;
+  border: 2rpx solid $brand-red;
+  border-radius: $radius-button;
+  height: $height-button;
+  font-size: $font-body;
+  @include flex-center;
+  
+  &:active {
+    background: rgba($brand-red, 0.05);
+  }
+}
+
+/* 文本按钮样式 */
+@mixin btn-text {
+  background: transparent;
+  color: $gray-600;
+  border: none;
+  font-size: $font-body;
+  
+  &:active {
+    color: $gray-800;
+  }
+}
+
+/* 输入框样式 */
+@mixin input-style {
+  height: $height-input;
+  border: 2rpx solid $gray-200;
+  border-radius: $radius-input;
+  background: $gray-050;
+  font-size: $font-body;
+  padding: 0 $spacing-lg;
+  
+  &:focus {
+    border-color: $brand-red;
+    box-shadow: $shadow-input-focus;
+  }
+  
+  &.error {
+    border-color: $error-red;
+  }
+}
+
+/* 标签样式 */
+@mixin tag-style {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  border-radius: $radius-tag;
+  font-size: $font-caption;
+  background: $gray-050;
+  color: $gray-700;
+}
+
+/* 金额样式 - 收入 */
+@mixin amount-income {
+  color: $income-green;
+  font-size: $font-amount;
+  font-weight: $font-weight-semibold;
+}
+
+/* 金额样式 - 支出 */
+@mixin amount-expense {
+  color: $expense-red;
+  font-size: $font-amount;
+  font-weight: $font-weight-semibold;
+}
+
+/* 安全区域底部 */
+@mixin safe-area-bottom {
+  padding-bottom: constant(safe-area-inset-bottom);
+  padding-bottom: env(safe-area-inset-bottom);
+}

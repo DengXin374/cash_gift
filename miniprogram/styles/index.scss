@@ -1,0 +1,702 @@
+/* ============================================
+   Global Styles Entry Point - 礼金记 AI 版
+   ============================================ */
+
+/* Import design tokens */
+@import './variables.scss';
+
+/* ============================================
+   Base Styles (基础样式)
+   ============================================ */
+
+/* Page base */
+page {
+  background-color: $gray-050;
+  font-family: $font-family;
+  font-size: $font-body;
+  color: $gray-800;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Reset */
+view, text, button, input, textarea, image {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  background: none;
+  border: none;
+  line-height: inherit;
+  font-family: inherit;
+  
+  &::after {
+    border: none;
+  }
+}
+
+input, textarea {
+  font-family: inherit;
+}
+
+image {
+  display: block;
+}
+
+/* ============================================
+   Typography Classes (排版类)
+   ============================================ */
+
+/* Headings */
+.text-h1 {
+  font-size: $font-h1;
+  line-height: $line-height-h1;
+  font-weight: $font-weight-semibold;
+  color: $gray-900;
+}
+
+.text-h2 {
+  font-size: $font-h2;
+  line-height: $line-height-h2;
+  font-weight: $font-weight-medium;
+  color: $gray-900;
+}
+
+.text-h3 {
+  font-size: $font-h3;
+  line-height: $line-height-h3;
+  font-weight: $font-weight-medium;
+  color: $gray-800;
+}
+
+.text-body {
+  font-size: $font-body;
+  line-height: $line-height-body;
+  color: $gray-800;
+}
+
+.text-caption {
+  font-size: $font-caption;
+  line-height: $line-height-caption;
+  color: $gray-600;
+}
+
+/* Amount styles */
+.text-amount {
+  font-size: $font-amount;
+  line-height: $line-height-amount;
+  font-weight: $font-weight-semibold;
+}
+
+.text-amount-lg {
+  font-size: $font-amount-large;
+  line-height: $line-height-amount-large;
+  font-weight: $font-weight-bold;
+}
+
+/* Text colors */
+.text-primary {
+  color: $brand-red;
+}
+
+.text-secondary {
+  color: $gray-600;
+}
+
+.text-muted {
+  color: $gray-500;
+}
+
+.text-income {
+  color: $income-green;
+}
+
+.text-expense {
+  color: $expense-red;
+}
+
+.text-success {
+  color: $success-green;
+}
+
+.text-warning {
+  color: $warning-orange;
+}
+
+.text-error {
+  color: $error-red;
+}
+
+/* Text alignment */
+.text-left {
+  text-align: left;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-right {
+  text-align: right;
+}
+
+/* Text overflow */
+.text-ellipsis {
+  @include text-ellipsis;
+}
+
+.text-ellipsis-2 {
+  @include text-ellipsis-lines(2);
+}
+
+/* Font weights */
+.font-regular {
+  font-weight: $font-weight-regular;
+}
+
+.font-medium {
+  font-weight: $font-weight-medium;
+}
+
+.font-semibold {
+  font-weight: $font-weight-semibold;
+}
+
+.font-bold {
+  font-weight: $font-weight-bold;
+}
+
+/* ============================================
+   Layout Utilities (布局工具类)
+   ============================================ */
+
+/* Flexbox */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-center {
+  @include flex-center;
+}
+
+.flex-between {
+  @include flex-between;
+}
+
+.flex-start {
+  display: flex;
+  align-items: flex-start;
+}
+
+.flex-end {
+  display: flex;
+  align-items: flex-end;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-around {
+  justify-content: space-around;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+/* Gap */
+.gap-xs {
+  gap: $spacing-xs;
+}
+
+.gap-sm {
+  gap: $spacing-sm;
+}
+
+.gap-md {
+  gap: $spacing-md;
+}
+
+.gap-lg {
+  gap: $spacing-lg;
+}
+
+/* ============================================
+   Spacing Utilities (间距工具类)
+   ============================================ */
+
+/* Padding */
+.p-0 { padding: 0; }
+.p-xs { padding: $spacing-xs; }
+.p-sm { padding: $spacing-sm; }
+.p-md { padding: $spacing-md; }
+.p-lg { padding: $spacing-lg; }
+.p-xl { padding: $spacing-xl; }
+.p-page { padding: $spacing-page; }
+
+.px-page { padding-left: $spacing-page; padding-right: $spacing-page; }
+.py-md { padding-top: $spacing-md; padding-bottom: $spacing-md; }
+.py-lg { padding-top: $spacing-lg; padding-bottom: $spacing-lg; }
+
+.pt-0 { padding-top: 0; }
+.pt-sm { padding-top: $spacing-sm; }
+.pt-md { padding-top: $spacing-md; }
+.pt-lg { padding-top: $spacing-lg; }
+.pt-xl { padding-top: $spacing-xl; }
+
+.pb-0 { padding-bottom: 0; }
+.pb-sm { padding-bottom: $spacing-sm; }
+.pb-md { padding-bottom: $spacing-md; }
+.pb-lg { padding-bottom: $spacing-lg; }
+.pb-xl { padding-bottom: $spacing-xl; }
+.pb-safe { @include safe-area-bottom; }
+
+/* Margin */
+.m-0 { margin: 0; }
+.m-auto { margin: auto; }
+
+.mt-0 { margin-top: 0; }
+.mt-xs { margin-top: $spacing-xs; }
+.mt-sm { margin-top: $spacing-sm; }
+.mt-md { margin-top: $spacing-md; }
+.mt-lg { margin-top: $spacing-lg; }
+.mt-xl { margin-top: $spacing-xl; }
+.mt-section { margin-top: $spacing-section; }
+
+.mb-0 { margin-bottom: 0; }
+.mb-xs { margin-bottom: $spacing-xs; }
+.mb-sm { margin-bottom: $spacing-sm; }
+.mb-md { margin-bottom: $spacing-md; }
+.mb-lg { margin-bottom: $spacing-lg; }
+.mb-xl { margin-bottom: $spacing-xl; }
+.mb-section { margin-bottom: $spacing-section; }
+
+.ml-auto { margin-left: auto; }
+.mr-auto { margin-right: auto; }
+
+/* ============================================
+   Background Utilities (背景工具类)
+   ============================================ */
+
+.bg-white {
+  background-color: $white;
+}
+
+.bg-gray-050 {
+  background-color: $gray-050;
+}
+
+.bg-gray-100 {
+  background-color: $gray-100;
+}
+
+.bg-brand {
+  background-color: $brand-red;
+}
+
+.bg-brand-gradient {
+  background: $brand-gradient;
+}
+
+/* ============================================
+   Border Utilities (边框工具类)
+   ============================================ */
+
+.border {
+  border: 2rpx solid $gray-200;
+}
+
+.border-t {
+  border-top: 2rpx solid $gray-200;
+}
+
+.border-b {
+  border-bottom: 2rpx solid $gray-200;
+}
+
+.border-brand {
+  border-color: $brand-red;
+}
+
+.border-error {
+  border-color: $error-red;
+}
+
+/* Border radius */
+.rounded-sm {
+  border-radius: $radius-sm;
+}
+
+.rounded-md {
+  border-radius: $radius-md;
+}
+
+.rounded-lg {
+  border-radius: $radius-card;
+}
+
+.rounded-full {
+  border-radius: $radius-full;
+}
+
+.rounded-button {
+  border-radius: $radius-button;
+}
+
+/* ============================================
+   Component Base Styles (组件基础样式)
+   ============================================ */
+
+/* Card */
+.card {
+  @include card-style;
+}
+
+.card-flat {
+  background: $white;
+  border-radius: $radius-card;
+  padding: $spacing-card-v $spacing-card-h;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-button;
+  font-size: $font-body;
+  font-weight: $font-weight-medium;
+  transition: opacity $transition-fast;
+  
+  &:active {
+    opacity: 0.85;
+  }
+}
+
+.btn-primary {
+  @include btn-primary;
+}
+
+.btn-secondary {
+  @include btn-secondary;
+}
+
+.btn-text {
+  @include btn-text;
+}
+
+.btn-sm {
+  height: $height-button-sm;
+  padding: 0 $spacing-lg;
+  font-size: $font-caption;
+}
+
+.btn-lg {
+  height: $height-button-lg;
+  padding: 0 $spacing-xl;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-disabled {
+  background: $gray-300 !important;
+  color: $gray-500 !important;
+  pointer-events: none;
+}
+
+/* Input */
+.input {
+  @include input-style;
+  width: 100%;
+}
+
+.input-error {
+  border-color: $error-red !important;
+}
+
+.input-textarea {
+  height: auto;
+  min-height: 240rpx;
+  padding: $spacing-md $spacing-lg;
+  line-height: $line-height-body;
+}
+
+/* Tags */
+.tag {
+  @include tag-style;
+}
+
+.tag-pending {
+  background: #FFF7E6;
+  color: $warning-orange;
+}
+
+.tag-completed {
+  background: #E6F8F0;
+  color: $income-green;
+}
+
+.tag-important {
+  background: rgba($brand-gold, 0.1);
+  color: $brand-gold;
+}
+
+/* Avatar */
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: $radius-full;
+  background: $gray-100;
+  @include flex-center;
+  font-size: $font-h3;
+  font-weight: $font-weight-medium;
+  color: $gray-600;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.avatar-sm {
+  width: 64rpx;
+  height: 64rpx;
+  font-size: $font-body;
+}
+
+.avatar-lg {
+  width: 120rpx;
+  height: 120rpx;
+  font-size: $font-h1;
+}
+
+/* Divider */
+.divider {
+  height: 2rpx;
+  background: $gray-100;
+  margin: $spacing-md 0;
+}
+
+/* ============================================
+   Amount Display (金额显示)
+   ============================================ */
+
+.amount {
+  font-size: $font-amount;
+  font-weight: $font-weight-semibold;
+}
+
+.amount-income {
+  @include amount-income;
+  
+  &::before {
+    content: '+';
+  }
+}
+
+.amount-expense {
+  @include amount-expense;
+  
+  &::before {
+    content: '-';
+  }
+}
+
+.amount-lg {
+  font-size: $font-amount-large;
+  font-weight: $font-weight-bold;
+}
+
+/* ============================================
+   Empty State (空状态)
+   ============================================ */
+
+.empty-state {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-xxl $spacing-page;
+  
+  .empty-image {
+    width: 240rpx;
+    height: 240rpx;
+    margin-bottom: $spacing-lg;
+  }
+  
+  .empty-text {
+    font-size: $font-body;
+    color: $gray-500;
+    text-align: center;
+  }
+}
+
+/* ============================================
+   Loading State (加载状态)
+   ============================================ */
+
+.loading {
+  @include flex-center;
+  flex-direction: column;
+  padding: $spacing-xl;
+  
+  .loading-text {
+    margin-top: $spacing-md;
+    font-size: $font-caption;
+    color: $gray-500;
+  }
+}
+
+/* ============================================
+   Safe Area (安全区域)
+   ============================================ */
+
+.safe-area-bottom {
+  @include safe-area-bottom;
+}
+
+/* ============================================
+   Page Container (页面容器)
+   ============================================ */
+
+.page-container {
+  min-height: 100vh;
+  background: $gray-050;
+  padding: $spacing-page;
+  padding-bottom: calc(#{$spacing-page} + constant(safe-area-inset-bottom));
+  padding-bottom: calc(#{$spacing-page} + env(safe-area-inset-bottom));
+}
+
+.page-container-with-tabbar {
+  padding-bottom: calc(#{$height-tabbar} + #{$spacing-page} + constant(safe-area-inset-bottom));
+  padding-bottom: calc(#{$height-tabbar} + #{$spacing-page} + env(safe-area-inset-bottom));
+}
+
+/* ============================================
+   List Styles (列表样式)
+   ============================================ */
+
+.list {
+  background: $white;
+  border-radius: $radius-card;
+  overflow: hidden;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  padding: $spacing-md $spacing-lg;
+  min-height: $height-list-item;
+  
+  &:not(:last-child) {
+    border-bottom: 2rpx solid $gray-100;
+  }
+  
+  &:active {
+    background: $gray-050;
+  }
+}
+
+.list-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-item-arrow {
+  width: 32rpx;
+  height: 32rpx;
+  margin-left: $spacing-sm;
+  color: $gray-300;
+}
+
+/* ============================================
+   Form Styles (表单样式)
+   ============================================ */
+
+.form-group {
+  margin-bottom: $spacing-lg;
+}
+
+.form-label {
+  display: block;
+  font-size: $font-body;
+  color: $gray-700;
+  margin-bottom: $spacing-sm;
+}
+
+.form-hint {
+  font-size: $font-caption;
+  color: $gray-500;
+  margin-top: $spacing-xs;
+}
+
+.form-error {
+  font-size: $font-caption;
+  color: $error-red;
+  margin-top: $spacing-xs;
+}
+
+/* ============================================
+   Visibility Utilities (可见性工具类)
+   ============================================ */
+
+.hidden {
+  display: none !important;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+/* ============================================
+   Width/Height Utilities (宽高工具类)
+   ============================================ */
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
