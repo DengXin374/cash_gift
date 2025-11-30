@@ -63,24 +63,6 @@ else
     fi
 fi
 
-# 检查环境变量文件
-echo "[3/9] 检查环境变量配置..."
-if [ ! -f .env ]; then
-    if [ -f .env.example ]; then
-        echo "[提示] 复制 .env.example 到 .env"
-        cp .env.example .env
-        echo "[警告] 请编辑 .env 文件配置必要的环境变量"
-        read -p "是否现在编辑？(Y/n): " edit
-        if [[ ! "$edit" =~ ^[Nn]$ ]]; then
-            ${EDITOR:-nano} .env
-        fi
-    else
-        echo "[错误] 未找到 .env.example 文件"
-        exit 1
-    fi
-fi
-
-echo "✓ 环境变量配置完成"
 
 # 停止现有容器
 echo "[4/9] 停止现有容器..."
@@ -92,7 +74,13 @@ docker-compose pull
 
 # 构建镜像
 echo "[6/9] 构建应用镜像..."
-docker-compose build
+# 检查是否需要清除缓存
+if [ "$REBUILD_NO_CACHE" = "1" ]; then
+    echo "  使用 --no-cache 重新构建..."
+    docker-compose build --no-cache
+else
+    docker-compose build
+fi
 
 # 启动服务
 echo "[7/9] 启动服务..."
